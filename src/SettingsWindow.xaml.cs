@@ -17,6 +17,8 @@ public partial class SettingsWindow : Window
     {
         _settings = settings;
         InitializeComponent();
+        // Small laptop screens are lower than the full list. The rest scrolls.
+        MaxHeight = Math.Min(MaxHeight, SystemParameters.WorkArea.Height - 16);
 
         Interval.Value = settings.IntervalSeconds;
         IntervalText.Text = $"{settings.IntervalSeconds:0} s";
