@@ -7,11 +7,12 @@ $Out = (Resolve-Path $Out).Path
 $exe = "$env:ProgramFiles\Jinn Widgets\Sensor Widget\JinnSensorWidget.exe"
 function Invoke-Step([string]$Name, [string]$File, [string[]]$Arguments) {
     $p = Start-Process $File $Arguments -PassThru
+    $null = $p.Handle # keeps the exit code readable
     if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "$Name did not finish" }
     if ($p.ExitCode -ne 0) { throw "$Name failed with exit code $($p.ExitCode)" }
     "ok: $Name"
 }
-function Assert-That([string]$Name, [bool]$True) { if ($True) { "ok: $Name" } else { throw "Failed: $Name" } }
+function Assert-That([string]$Name, [bool]$Passed) { if ($Passed) { "ok: $Name" } else { throw "Failed: $Name" } }
 $driverKey = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO'
 
 (Get-CimInstance Win32_OperatingSystem).Caption + ', ' + (Get-CimInstance Win32_Processor | Select-Object -First 1).Name
