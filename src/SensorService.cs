@@ -11,7 +11,7 @@ public sealed record Reading(
     double? GpuTemp, double? GpuWatts, double? GpuLoad,
     double? PumpRpm, double? PumpPercent,
     double? PsuTemp, double? PsuWatts, double? PsuFanRpm,
-    string? FanName = null, string? GpuName = null);
+    string? FanName = null, string? GpuName = null, MemoryReading? Memory = null);
 
 public sealed record FanInput(string Id, string Name, double? Rpm);
 
@@ -111,7 +111,7 @@ public sealed class SensorService : IDisposable
         return new Reading(DateTime.Now,
             SensorPicker.CpuTemp(all), SensorPicker.CpuWatts(all), SensorPicker.CpuLoad(all),
             gpu.Temp, gpu.Watts, gpu.Load,
-            fan?.Value, control?.Value, psuTemp, psuWatts, psuFan, fan?.Name, gpu.Name);
+            fan?.Value, control?.Value, psuTemp, psuWatts, psuFan, fan?.Name, gpu.Name, MemoryService.Read());
     }
 
     private static List<SensorData> ReadAll(Computer computer)

@@ -53,6 +53,7 @@
         <CheckBox x:Name="ShowGpu" Content="GPU" Margin="0,0,10,0"/>
         <CheckBox x:Name="ShowPump" Content="Fan" Margin="0,0,10,0"/>
         <CheckBox x:Name="ShowPsu" Content="Power" Margin="0,0,10,0"/>
+        <CheckBox x:Name="ShowMemory" Content="RAM" Margin="0,0,10,0"/>
         <CheckBox x:Name="ShowChart" Content="Graph"/>
       </WrapPanel>
       <TextBlock Text="Tiles for parts this PC does not report stay hidden." Opacity="0.7" FontSize="12"/>

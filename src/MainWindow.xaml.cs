@@ -28,7 +28,7 @@ public partial class MainWindow : Window
     private readonly WinForms.NotifyIcon _tray;
     private readonly System.Drawing.Icon _icon;
     private SettingsWindow? _settingsWindow;
-    private bool _hasGpu, _hasFan, _hasPsu, _hasCpuTemp, _hasGpuTemp;
+    private bool _hasGpu, _hasFan, _hasPsu, _hasCpuTemp, _hasGpuTemp, _hasMemory;
 
     public MainWindow(bool demo = false)
     {
@@ -133,6 +133,7 @@ public partial class MainWindow : Window
         _hasGpu |= reading.GpuName != null;
         _hasCpuTemp |= reading.CpuTemp != null;
         _hasGpuTemp |= reading.GpuTemp != null;
+        _hasMemory |= reading.Memory != null;
         _hasFan |= reading.FanName != null;
         _hasPsu |= reading.PsuWatts != null || reading.PsuTemp != null;
         ShowTiles();
@@ -163,6 +164,8 @@ public partial class MainWindow : Window
             slow ? Level.Critical : r.PumpRpm == null ? Level.Warning : Level.Normal,
             r.PumpRpm == null ? "No signal" : r.PumpRpm > 0 ? "Slow" : "Stopped");
 
+        if (r.Memory != null) Memory.Show(r.Memory);
+
         (Level level, string status) = Heat(r.PsuTemp, _settings.PsuLimit);
         Psu.Show(N(r.PsuWatts), Join(Part(r.PsuTemp, "°C"), r.PsuFanRpm == null ? null : $"fan {N(r.PsuFanRpm)} RPM"), level, status);
 
@@ -191,6 +194,7 @@ public partial class MainWindow : Window
         Gpu.Visibility = Shown(_settings.ShowGpu && _hasGpu);
         Pump.Visibility = Shown(_settings.ShowPump && _hasFan);
         Psu.Visibility = Shown(_settings.ShowPsu && _hasPsu);
+        Memory.Visibility = Shown(_settings.ShowMemory && _hasMemory);
         GraphSeries[] lines = [.. _hasCpuTemp ? new[] { CpuTemp } : [], .. _hasGpuTemp ? new[] { GpuTemp } : [], .. _hasPsu ? new[] { PsuTemp } : []];
         ChartCard.Visibility = Shown(_settings.ShowChart && lines.Length > 0);
         Tiles.Columns = Tiles.Children.Cast<UIElement>().Count(t => t.Visibility == Visibility.Visible) == 1 ? 1 : 2;
@@ -210,14 +214,18 @@ public partial class MainWindow : Window
     /// <summary>Fills the widget with made-up readings and saves a picture of it. No real sensor is read.</summary>
     public void SaveDemo(string file, bool laptop)
     {
+        const double Gb = 1L << 30;
+        var memory = laptop
+            ? new MemoryReading(16 * Gb, 8.9 * Gb, 5.2 * Gb, 1.9 * Gb, 13.4 * Gb, 24 * Gb)
+            : new MemoryReading(64 * Gb, 27.6 * Gb, 22.1 * Gb, 14.3 * Gb, 41.8 * Gb, 73 * Gb);
         DateTime now = DateTime.Now;
         for (int i = 150; i >= 0; i--)
         {
             double wave = Math.Sin(i / 14.0), small = Math.Sin(i / 3.0);
             OnReading(laptop
-                ? new Reading(now.AddSeconds(-2 * i), 61 + 9 * wave + small, 24 + 8 * wave, 31 + 12 * wave, null, 5, 18 + 6 * wave, null, null, null, null, null, null, "Demo graphics")
+                ? new Reading(now.AddSeconds(-2 * i), 61 + 9 * wave + small, 24 + 8 * wave, 31 + 12 * wave, null, 5, 18 + 6 * wave, null, null, null, null, null, null, "Demo graphics", memory)
                 : new Reading(now.AddSeconds(-2 * i), 52 + 8 * wave + small, 96 + 30 * wave, 24 + 10 * wave, 58 + 5 * Math.Sin(i / 30.0), 214 + 25 * wave, 71 + 8 * wave,
-                    2380 + 40 * small, 80, 41 + Math.Sin(i / 50.0), 402 + 45 * wave, 720, "Pump Fan", "Demo card"));
+                    2380 + 40 * small, 80, 41 + Math.Sin(i / 50.0), 402 + 45 * wave, 720, "Pump Fan", "Demo card", memory));
         }
         UpdateLayout();
         Picture.Save(Card, file);

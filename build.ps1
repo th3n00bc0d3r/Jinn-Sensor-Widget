@@ -1,5 +1,5 @@
 # Tests the widget and builds the installer into dist\. Needs the .NET 10 SDK and Inno Setup 6.
-param([string]$Version = '1.0.0')
+param([string]$Version = '1.1.0')
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 function Test-Exit { if ($LASTEXITCODE -ne 0) { throw "Failed with exit code $LASTEXITCODE" } }

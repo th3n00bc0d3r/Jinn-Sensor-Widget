@@ -32,6 +32,7 @@ public partial class SettingsWindow : Window
         ShowGpu.IsChecked = settings.ShowGpu;
         ShowPump.IsChecked = settings.ShowPump;
         ShowPsu.IsChecked = settings.ShowPsu;
+        ShowMemory.IsChecked = settings.ShowMemory;
         ShowChart.IsChecked = settings.ShowChart;
         AlwaysOnTop.IsChecked = settings.AlwaysOnTop;
         Locked.IsChecked = settings.Locked;
@@ -45,7 +46,7 @@ public partial class SettingsWindow : Window
 
         foreach (Slider slider in new[] { Interval, CardOpacity, CardScale }) slider.ValueChanged += (_, _) => Apply();
         foreach (TextBox box in new[] { CpuLimit, GpuLimit, PsuLimit, PumpMin, FanLabel }) box.TextChanged += (_, _) => Apply();
-        foreach (CheckBox box in new[] { ShowCpu, ShowGpu, ShowPump, ShowPsu, ShowChart, AlwaysOnTop, Locked, LogToFile })
+        foreach (CheckBox box in new[] { ShowCpu, ShowGpu, ShowPump, ShowPsu, ShowMemory, ShowChart, AlwaysOnTop, Locked, LogToFile })
         {
             box.Checked += (_, _) => Apply();
             box.Unchecked += (_, _) => Apply();
@@ -84,6 +85,7 @@ public partial class SettingsWindow : Window
         _settings.ShowGpu = ShowGpu.IsChecked == true;
         _settings.ShowPump = ShowPump.IsChecked == true;
         _settings.ShowPsu = ShowPsu.IsChecked == true;
+        _settings.ShowMemory = ShowMemory.IsChecked == true;
         _settings.ShowChart = ShowChart.IsChecked == true;
         _settings.AlwaysOnTop = AlwaysOnTop.IsChecked == true;
         _settings.Locked = Locked.IsChecked == true;

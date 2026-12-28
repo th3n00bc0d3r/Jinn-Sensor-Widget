@@ -42,6 +42,7 @@
         <local:Tile x:Name="Pump"/>
         <local:Tile x:Name="Psu"/>
       </UniformGrid>
+      <local:MemoryCard x:Name="Memory" Visibility="Collapsed"/>
       <Border x:Name="ChartCard" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1" Margin="4" Padding="12,8,10,8">
         <StackPanel>
           <DockPanel Margin="0,0,0,2">
