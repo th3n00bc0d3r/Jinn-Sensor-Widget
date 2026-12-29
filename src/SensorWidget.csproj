@@ -5,7 +5,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>JinnSensorWidget</AssemblyName>
     <RootNamespace>SensorWidget</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>Jinn Sensor Widget</Product>
     <AssemblyTitle>Jinn Sensor Widget</AssemblyTitle>
     <Company>Jinn Widgets</Company>

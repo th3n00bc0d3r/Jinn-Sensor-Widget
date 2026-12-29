@@ -28,7 +28,7 @@ public partial class MainWindow : Window
     private readonly WinForms.NotifyIcon _tray;
     private readonly System.Drawing.Icon _icon;
     private SettingsWindow? _settingsWindow;
-    private bool _hasGpu, _hasFan, _hasPsu, _hasCpuTemp, _hasGpuTemp, _hasMemory;
+    private bool _hasGpu, _hasFan, _hasPsu, _hasCpuTemp, _hasGpuTemp, _hasMemory, _hasVolume;
 
     public MainWindow(bool demo = false)
     {
@@ -65,11 +65,20 @@ public partial class MainWindow : Window
         _sensors.Updated += r => Dispatcher.BeginInvoke(() => OnReading(r));
         _sensors.Failed += m => Dispatcher.BeginInvoke(() => Info.Text = "Sensor error: " + (m.Length > 40 ? m[..40] : m));
 
+        Volume.AvailableChanged += available => { _hasVolume = available; ShowTiles(); };
+
         ApplySettings();
-        Loaded += (_, _) => { PlaceOnScreen(); if (!demo) _sensors.Start(); };
+        Loaded += (_, _) =>
+        {
+            PlaceOnScreen();
+            if (demo) return;
+            _sensors.Start();
+            Volume.Start();
+        };
         Closed += (_, _) =>
         {
             _settingsWindow?.Close();
+            Volume.Stop();
             _tray.Visible = false;
             _tray.Dispose();
             _icon.Dispose();
@@ -195,6 +204,7 @@ public partial class MainWindow : Window
         Pump.Visibility = Shown(_settings.ShowPump && _hasFan);
         Psu.Visibility = Shown(_settings.ShowPsu && _hasPsu);
         Memory.Visibility = Shown(_settings.ShowMemory && _hasMemory);
+        Volume.Visibility = Shown(_settings.ShowVolume && _hasVolume);
         GraphSeries[] lines = [.. _hasCpuTemp ? new[] { CpuTemp } : [], .. _hasGpuTemp ? new[] { GpuTemp } : [], .. _hasPsu ? new[] { PsuTemp } : []];
         ChartCard.Visibility = Shown(_settings.ShowChart && lines.Length > 0);
         Tiles.Columns = Tiles.Children.Cast<UIElement>().Count(t => t.Visibility == Visibility.Visible) == 1 ? 1 : 2;
@@ -218,6 +228,8 @@ public partial class MainWindow : Window
         var memory = laptop
             ? new MemoryReading(16 * Gb, 8.9 * Gb, 5.2 * Gb, 1.9 * Gb, 13.4 * Gb, 24 * Gb)
             : new MemoryReading(64 * Gb, 27.6 * Gb, 22.1 * Gb, 14.3 * Gb, 41.8 * Gb, 73 * Gb);
+        _hasVolume = true;
+        Volume.Show(new VolumeReading(laptop ? 35 : 62, laptop));
         DateTime now = DateTime.Now;
         for (int i = 150; i >= 0; i--)
         {

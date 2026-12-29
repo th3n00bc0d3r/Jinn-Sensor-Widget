@@ -1,6 +1,6 @@
 # Jinn Sensor Widget
 
-A small Windows desktop widget that shows CPU and graphics card temperature, power and load, fan or pump speed, RAM use, and live graphs. Part of **Jinn Widgets**.
+A small Windows desktop widget that shows CPU and graphics card temperature, power and load, fan or pump speed, RAM use, and live graphs, with a volume bar. Part of **Jinn Widgets**.
 
 | Desktop PC | Laptop without fan sensor or graphics temperature |
 |:---:|:---:|
@@ -45,6 +45,10 @@ The bar shows RAM in use, cached and free, counted as in Task Manager. **Clear R
 
 Windows already gives cached memory to programs that need it, so clearing rarely makes a PC faster, and programs can be a little slow for a moment afterwards. It helps when RAM is nearly full or a program left a lot behind.
 
+## Volume
+
+Drag, click or scroll on the bar to change the Windows volume. Click the speaker to mute, and again to unmute. Moving the bar also unmutes. It controls the playback device that Windows uses, and follows the volume keys and the taskbar.
+
 ## Settings
 
 Use the gear button, or right-click the widget. You can change the update interval, warning limits, which card and fan to show, opacity, size, visible tiles, always on top, start with Windows, and a daily CSV log.
@@ -67,7 +71,7 @@ Run this in a terminal opened as administrator, and attach the file to an issue.
 
 ## Build
 
-Needs the .NET 10 SDK and Inno Setup 6. `./build.ps1 -Version 1.1.0` runs the tests and puts the installer in `dist`. Pushing a tag such as `v1.0.0` builds and publishes a release.
+Needs the .NET 10 SDK and Inno Setup 6. `./build.ps1 -Version 1.2.0` runs the tests and puts the installer in `dist`. Pushing a tag such as `v1.0.0` builds and publishes a release.
 
 ## License
 

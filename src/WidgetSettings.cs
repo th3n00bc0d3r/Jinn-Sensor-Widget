@@ -29,6 +29,7 @@ public sealed class WidgetSettings
     public bool ShowPump { get; set; } = true;
     public bool ShowPsu { get; set; } = true;
     public bool ShowMemory { get; set; } = true;
+    public bool ShowVolume { get; set; } = true;
     public bool ShowChart { get; set; } = true;
     public int ChartMinutes { get; set; } = 5;
 
